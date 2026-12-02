@@ -33,7 +33,7 @@ body:has(#appUi .panel:not(.hidden)) canvas{filter:blur(5px) brightness(.58);tra
 <div class="actions single-action"><button class="btn primary" id="playBtn">Jogar agora</button></div><div class="rank-teaser">🏆 RANKING ONLINE <span style="opacity:.72;font-weight:500">· classificação exibida após todas as partidas</span></div>
 <div class="meta"><span>Partidas disponíveis</span><strong id="playsLeft">3 de 3</strong></div><p class="status" id="menuStatus">Cada jogador começa com 3 partidas. Rodadas extras liberadas pela administração também ficam disponíveis.</p>
 
-</section><section class="panel hidden" id="adminLevelPanel"><div class="brand">Modo administrador</div><h1>Escolha o nível</h1><p class="sub">Selecione diretamente em qual nível deseja iniciar a partida.</p><div class="level-choice"><button type="button" class="btn secondary" data-admin-level="0">Nível 1 · Copos<small>Meta: 500 pontos</small></button><button type="button" class="btn secondary" data-admin-level="1">Nível 2 · Cones<small>Meta: 1.000 pontos</small></button><button type="button" class="btn secondary" data-admin-level="2">Nível 3 · Copos de precisão<small>Meta: 1.600 pontos</small></button><button type="button" class="btn secondary" data-admin-level="3">Nível 4 · Acerte o Rato<small>Meta: 2.300 pontos</small></button><button type="button" class="btn secondary" data-admin-level="4">Nível 5 · Arremesso de Basquete<small>Meta: 2.000 pontos</small></button></div><div class="actions single-action"><button type="button" class="btn secondary" id="cancelAdminLevel">Voltar</button></div></section><section class="panel hidden" id="resultPanel"><div class="brand" id="resultBrand">Partida encerrada</div><div class="result-badge" id="resultBadge">✓ PARTIDA CONCLUÍDA</div><h1 id="resultTitle">Boa partida!</h1><p class="sub" id="resultSummary">Sua pontuação foi registrada.</p><div class="meta" id="resultMeta"><span>Partidas restantes</span><strong id="resultLeft">2 de 3</strong></div><div class="actions single-action" id="resultActions"><button class="btn primary" id="againBtn">Jogar novamente</button></div><p class="status" id="resultStatus"></p><div id="rankPanel" class="hidden"><h2>🏆 Ranking online · Top 10</h2><div id="rankList"><div class="tiny">Atualizando classificação...</div></div></div>
+</section><section class="panel hidden" id="adminLevelPanel"><div class="brand">Modo administrador</div><h1>Escolha o nível</h1><p class="sub">Selecione diretamente em qual nível deseja iniciar a partida.</p><div class="level-choice"><button type="button" class="btn secondary" data-admin-level="0">Nível 1 · Copos<small>Meta: 500 pontos</small></button><button type="button" class="btn secondary" data-admin-level="1">Nível 2 · Cones<small>Meta: 1.000 pontos</small></button><button type="button" class="btn secondary" data-admin-level="2">Nível 3 · Copos de precisão<small>Meta: 1.600 pontos</small></button><button type="button" class="btn secondary" data-admin-level="3">Nível 4 · Acerte o Rato<small>Meta: 2.300 pontos</small></button><button type="button" class="btn secondary" data-admin-level="4">Nível 5 · Arremesso de Basquete<small>Meta: 3.000 pontos acumulados</small></button></div><div class="actions single-action"><button type="button" class="btn secondary" id="cancelAdminLevel">Voltar</button></div></section><section class="panel hidden" id="resultPanel"><div class="brand" id="resultBrand">Partida encerrada</div><div class="result-badge" id="resultBadge">✓ PARTIDA CONCLUÍDA</div><h1 id="resultTitle">Boa partida!</h1><p class="sub" id="resultSummary">Sua pontuação foi registrada.</p><div class="meta" id="resultMeta"><span>Partidas restantes</span><strong id="resultLeft">2 de 3</strong></div><div class="actions single-action" id="resultActions"><button class="btn primary" id="againBtn">Jogar novamente</button></div><p class="status" id="resultStatus"></p><div id="rankPanel" class="hidden"><h2>🏆 Ranking online · Top 10</h2><div id="rankList"><div class="tiny">Atualizando classificação...</div></div></div>
 <div id="reviewPanel" class="review-panel hidden"><h2>⭐ Avalie o jogo</h2><p class="tiny">Sua opinião ajuda a melhorar o Jogo Acerte o Alvo.</p><div class="review-stars" role="group" aria-label="Nota de zero a cinco estrelas"><button type="button" data-rating="0" aria-label="Zero estrelas">0</button><button type="button" data-rating="1" aria-label="1 estrela">★</button><button type="button" data-rating="2" aria-label="2 estrelas">★★</button><button type="button" data-rating="3" aria-label="3 estrelas">★★★</button><button type="button" data-rating="4" aria-label="4 estrelas">★★★★</button><button type="button" data-rating="5" aria-label="5 estrelas">★★★★★</button></div><textarea id="reviewComment" maxlength="500" placeholder="Deixe um comentário (opcional)..."></textarea><button type="button" class="btn primary" id="sendReviewBtn">Enviar avaliação</button><p class="status" id="reviewStatus" aria-live="polite"></p></div></section></div>
 <script>
 const W=360,H=640,cv=document.getElementById('c'),g=cv.getContext('2d');
@@ -62,16 +62,16 @@ const LEVELS=[
 {name:'Cones',goal:1000,mode:'cones',scale:1,points:1,description:'Acerte as argolas nos cones e alcance 1.000 pontos.'},
 {name:'Copos de precisão',goal:1600,mode:'cups',scale:.82,points:1.15,description:'Os copos ficam menores. Mire com mais precisão.'},
 {name:'Acerte o Rato',goal:2300,mode:'rats',description:'Acerte os ratos nos cinco buracos e alcance 2.300 pontos.'},
-{name:'Arremesso de Basquete',goal:2000,mode:'basketball',description:'Arremesse a bola e acerte a cesta da quadra da escola.'}
+{name:'Arremesso de Basquete',goal:3000,mode:'basketball',description:'Arremesse a bola e alcance 3.000 pontos acumulados.'}
 ];
 let levelIndex=0,wonAllLevels=false;
-const ratHoles=[{x:54,points:100,seconds:1},{x:117,points:90,seconds:2},{x:180,points:80,seconds:3},{x:243,points:70,seconds:4},{x:306,points:60,seconds:5}];
+const ratHoles=[{x:78,y:316,s:.78,points:100,seconds:1},{x:255,y:279,s:.67,points:90,seconds:2},{x:166,y:358,s:1,points:80,seconds:3},{x:294,y:365,s:.9,points:70,seconds:4},{x:69,y:251,s:.62,points:60,seconds:5}];
 let ratHole=0,ratLastHole=-1,ratTime=0,ratDuration=0;
 const cupBase=cupsA.map(c=>({R:c.R,h:c.h,pts:c.pts,x:c.x}));
 const coneBase=conesB.map(c=>({R:c.R,h:c.h,pts:c.pts,acc:c.acc,x:c.x}));
 function spawnRat(){let next=Math.floor(Math.random()*ratHoles.length);if(ratHoles.length>1&&next===ratLastHole)next=(next+1+Math.floor(Math.random()*(ratHoles.length-1)))%ratHoles.length;ratHole=next;ratLastHole=next;ratDuration=ratHoles[next].seconds;ratTime=ratDuration;balls--;throwsDone++;state='rat';}
-function finishRatAttempt(hit){if(state!=='rat')return;const target=ratHoles[ratHole];if(hit){hits++;streak++;score+=target.points;addPopup('+'+target.points,W/2,180,'#ffe066');beep(620,.12);vib(35);confetti(target.x,285,['#ffe066','#6bdc8f','#fff','#7ab8ff']);}else{streak=0;addPopup('Escapou!',W/2,180,'#ffb1a8');beep(180,.09,.05);}if(score>=LEVELS[levelIndex].goal){wonAllLevels=true;if(score>best){best=score;try{localStorage.setItem('acerta_copo_best',best);}catch(e){}}state='over';overT=0;showResult();return;}if(balls<=0){if(score>best){best=score;try{localStorage.setItem('acerta_copo_best',best);}catch(e){}}state='over';overT=0;showResult();return;}spawnRat();}
-function handleRatTap(point){if(state!=='rat')return;const target=ratHoles[ratHole];const hit=Math.hypot(point.x-target.x,point.y-286)<49;finishRatAttempt(hit);}
+function finishRatAttempt(hit){if(state!=='rat')return;const target=ratHoles[ratHole];if(hit){hits++;streak++;score+=target.points;addPopup('+'+target.points,W/2,180,'#ffe066');beep(620,.12);vib(35);confetti(target.x,285,['#ffe066','#6bdc8f','#fff','#7ab8ff']);}else{streak=0;addPopup('Escapou!',W/2,180,'#ffb1a8');beep(180,.09,.05);}if(score>=LEVELS[levelIndex].goal){if(levelIndex===LEVELS.length-1){wonAllLevels=true;if(score>best){best=score;try{localStorage.setItem('acerta_copo_best',best);}catch(e){}}state='over';overT=0;showResult();}else{state='trans';transT=0;streak=0;}return;}if(balls<=0){if(score>best){best=score;try{localStorage.setItem('acerta_copo_best',best);}catch(e){}}state='over';overT=0;showResult();return;}spawnRat();}
+function handleRatTap(point){if(state!=='rat')return;const target=ratHoles[ratHole];const hit=Math.hypot((point.x-target.x),(point.y-target.y))<38*target.s;finishRatAttempt(hit);}
 function applyLevel(index){levelIndex=index;const cfg=LEVELS[index];mode=cfg.mode;cupsA.forEach((c,i)=>{c.x=cupBase[i].x;c.baseX=cupBase[i].x;c.moveAmp=0;});conesB.forEach((c,i)=>{c.x=coneBase[i].x;c.baseX=coneBase[i].x;c.moveAmp=0;});streak=0;balls=10;ball=null;readyT=0;if(mode==='rats'){cups=cupsA;TC=0;ratLastHole=-1;spawnRat();return;}if(mode==='basketball'){cups=cupsA;TC=0;basketBall=null;state='ready';return;}const active=mode==='cups'?cupsA:conesB;const base=mode==='cups'?cupBase:coneBase;active.forEach((c,i)=>{c.R=base[i].R*cfg.scale;c.h=base[i].h*cfg.scale;c.pts=Math.round(base[i].pts*cfg.points);c.x=base[i].x;c.baseX=base[i].x;c.moveAmp=index===2?.22:0;if(c.cone){c.acc=base[i].acc*cfg.scale;c.tr=Math.max(0,(1-RI/c.R)/.88);c.rings=[];c.stack=0;}c.flash=0;c.wob=0;});cups=active;TC=mode==='cones'?OFF:0;state='ready';}
 // Configure estes dois valores com o projeto Supabase antes de publicar.
 const SUPABASE_URL='https://oamuditmwsoqbuwzwlle.supabase.co';
@@ -185,7 +185,7 @@ if(b.Y>TOP&&b.Y<tip-BR*.2){const w=rw(c,b.Y)+BR;if(d<w){b.X=c.x+nx*w;b.Z=c.z+nz*
 if(vn<0){b.vx-=1.4*vn*nx;b.vz-=1.4*vn*nz;c.wob=4;beep(520,.05,.04);}b.vx*=.9;b.vz*=.9;}}}
 /* ---------- controle ---------- */
 function pt(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H};}
-let basketBall=null,basketDrag=null,basketFlash=0;
+let basketBall=null,basketDrag=null,basketFlash=0,basketNet=0;
 function startGame(initialLevel=0){CX=TC=0;cupBase.forEach((b,i)=>Object.assign(cupsA[i],b));coneBase.forEach((b,i)=>Object.assign(conesB[i],b));conesB.forEach(c=>{c.rings=[];c.stack=0;c.flash=0;c.wob=0;c.cone=true;});cupsA.forEach((c,i)=>{c.flash=0;c.wob=0;c.cone=false;c.kind=i;c.tp=[.68,.86,.98,1,.9][i];});balls=10;score=0;ball=null;popups=[];throwsDone=0;streak=0;hits=0;parts=[];trail=[];wonAllLevels=false;ratLastHole=-1;applyLevel(initialLevel);}
 cv.addEventListener('pointerdown',e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId);}catch(_){}
 const mp=pt(e);audio();startMusic();if(Math.hypot(mp.x-330,mp.y-62)<22){toggleMute();return;}
@@ -195,7 +195,7 @@ if(mode==='basketball'&&state==='ready'){basketDrag={sx:mp.x,sy:mp.y,dx:0,dy:0};
 if(state==='ready'){const p=pt(e);drag={sx:p.x,sy:p.y,dx:0,dy:0};state='drag';}});
 cv.addEventListener('pointermove',e=>{if(state!=='drag')return;const p=pt(e);if(mode==='basketball'&&basketDrag){basketDrag.dx=Math.max(-110,Math.min(110,p.x-basketDrag.sx));basketDrag.dy=Math.max(-130,Math.min(0,p.y-basketDrag.sy));return;}
 drag.dx=Math.max(-MAXD,Math.min(MAXD,p.x-drag.sx));drag.dy=Math.max(-20,Math.min(MAXD*1.3,p.y-drag.sy));});
-function release(){if(state!=='drag')return;if(mode==='basketball'&&basketDrag){const dx=basketDrag.dx,dy=-basketDrag.dy;if(dy<18){basketDrag=null;state='ready';return;}basketBall={x:180,y:548,vx:dx*3.8,vy:-(520+dy*5.2),r:14,t:0,scored:false};basketDrag=null;balls--;throwsDone++;state='basketFly';beep(240,.12);return;}const dx=drag.dx,dy=drag.dy;
+function release(){if(state!=='drag')return;if(mode==='basketball'&&basketDrag){const dx=basketDrag.dx,dy=-basketDrag.dy;if(dy<18){basketDrag=null;state='ready';return;}basketBall={x:180,y:548,vx:dx*3.6,vy:-(430+dy*4.7),r:14,t:0,scored:false,spin:0,trail:[],bounce:0};basketDrag=null;balls--;throwsDone++;state='basketFly';beep(240,.12);return;}const dx=drag.dx,dy=drag.dy;
 if(dy<12){drag=null;state='ready';return;}
 ball=newBall(launchVel(dx,dy));balls--;throwsDone++;handAnim={t:0,x:START.x+dx*HK,y:START.y+Math.min(dy,MAXD)*HK+Math.max(0,dy-MAXD)*.15};drag=null;state='fly';beep(220,.12);}
 cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',release);
@@ -212,7 +212,21 @@ for(const p of popups)p.t+=dt;popups=popups.filter(p=>p.t<1.2);
 if(handAnim){handAnim.t+=dt;if(handAnim.t>.35)handAnim=null;}
 if(state==='ready'&&readyT<1)readyT=Math.min(1,readyT+dt*3);
 if(state==='rat'){ratTime-=dt;if(ratTime<=0)finishRatAttempt(false);}
-if(mode==='basketball'&&state==='basketFly'&&basketBall){const b=basketBall,oldY=b.y;b.t+=dt;b.vy+=1050*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.vx*=Math.pow(.995,dt);if(!b.scored&&oldY<250&&b.y>=250&&b.vy>0&&Math.abs(b.x-180)<25){b.scored=true;hits++;streak++;score+=200;basketFlash=.5;addPopup('+200',180,205,'#ffe066');beep(720,.16);vib(45);confetti(180,250,['#ffe066','#6bdc8f','#fff','#7ab8ff']);}if(b.y>670||b.x<-40||b.x>400||b.t>2.5){if(!b.scored)streak=0;basketBall=null;if(score>=LEVELS[levelIndex].goal){wonAllLevels=true;state='over';showResult();}else if(balls<=0){state='over';showResult();}else state='ready';}}
+if(mode==='basketball'&&state==='basketFly'&&basketBall){const b=basketBall,ox=b.x,oy=b.y;b.t+=dt;b.vy+=980*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.vx*=Math.pow(.997,dt);b.spin+=Math.hypot(b.vx,b.vy)*dt*.018;
+ // Paredes laterais da quadra: limites levemente convergentes ao fundo.
+ const left=8+Math.max(0,420-b.y)*.035,right=352-Math.max(0,420-b.y)*.035;
+ if(b.x-b.r<left){b.x=left+b.r;b.vx=Math.abs(b.vx)*.68;b.bounce++;beep(135,.045,.035);}
+ if(b.x+b.r>right){b.x=right-b.r;b.vx=-Math.abs(b.vx)*.68;b.bounce++;beep(135,.045,.035);}
+ // Tabela rígida: a face frontal rebate a bola para baixo e reduz velocidade.
+ if(b.vy<0&&oy-b.r>228&&b.y-b.r<=228&&b.x>120&&b.x<240){b.y=228+b.r;b.vy=Math.abs(b.vy)*.62;b.vx+=(b.x-180)*.65;b.bounce++;beep(190,.07,.05);}
+ // Aro circular: colisão com as duas laterais do aro em perspectiva.
+ for(const rx of[160,200]){const dx=b.x-rx,dy=b.y-222,d=Math.hypot(dx,dy)||.001;if(d<b.r+4){const nx=dx/d,ny=dy/d,vn=b.vx*nx+b.vy*ny;if(vn<0){b.vx-=1.55*vn*nx;b.vy-=1.55*vn*ny;b.bounce++;basketNet=Math.min(1,basketNet+.45);beep(260,.05,.04);}b.x=rx+nx*(b.r+4);b.y=222+ny*(b.r+4);}}
+ // Rede flexível e pontuação ao atravessar o aro de cima para baixo.
+ if(b.y>220&&b.y<270&&b.x>163&&b.x<197)basketNet=Math.min(1,basketNet+dt*2.4);
+ if(!b.scored&&oy<226&&b.y>=226&&b.vy>0&&b.x>165&&b.x<195){b.scored=true;hits++;streak++;score+=200;basketFlash=.5;basketNet=1;addPopup('+200',180,205,'#ffe066');beep(720,.16);vib(45);confetti(180,250,['#ffe066','#6bdc8f','#fff','#7ab8ff']);}
+ // Piso: quique com atrito; a tentativa volta após a bola parar ou sair da quadra.
+ if(b.y+b.r>600&&b.vy>0){b.y=600-b.r;b.vy=-b.vy*.48;b.vx*=.78;b.bounce++;if(Math.abs(b.vy)<95)b.vy=0;beep(105,.055,.035);}
+ if(b.t>3.8||b.y>680||b.bounce>=5||(b.y>590&&Math.abs(b.vy)<8)){if(!b.scored)streak=0;basketBall=null;basketNet=Math.max(basketNet,.3);if(score>=LEVELS[levelIndex].goal){if(levelIndex===LEVELS.length-1){wonAllLevels=true;if(score>best){best=score;try{localStorage.setItem('acerta_copo_best',best);}catch(e){}}state='over';overT=0;showResult();}else{state='trans';transT=0;streak=0;}}else if(balls<=0){state='over';showResult();}else{state='ready';readyT=0;}}}
 basketFlash=Math.max(0,basketFlash-dt);
 if(state==='fly'){const b=ball;
 if(b.fade<0){let rem=dt;while(rem>0){const h=Math.min(rem,1/240);step(b,h);rem-=h;}
@@ -514,49 +528,63 @@ function drawHUD(){const second=mode==='rats'?'Tentativas: ':mode==='cones'?'Arg
 const cfg=LEVELS[levelIndex];txt('Nível '+(levelIndex+1)+' · '+cfg.name,10,56,12,'#fff','left');txt('Meta: '+cfg.goal.toLocaleString('pt-BR'),W-10,56,12,'#ffe066','right');}
 function drawRat(x,y,t){const bob=Math.sin(t*10)*2;g.save();g.translate(x,y+bob);g.fillStyle='#777d88';g.beginPath();g.ellipse(0,13,21,15,-.12,0,6.283);g.fill();g.strokeStyle='#777d88';g.lineWidth=4;g.beginPath();g.moveTo(17,18);g.quadraticCurveTo(34,25,34,9);g.stroke();g.fillStyle='#aab0ba';g.beginPath();g.arc(-10,-14,9,0,6.283);g.arc(10,-14,9,0,6.283);g.fill();g.fillStyle='#e9a2ad';g.beginPath();g.arc(-10,-14,4.5,0,6.283);g.arc(10,-14,4.5,0,6.283);g.fill();g.fillStyle='#9299a4';g.beginPath();g.ellipse(0,-3,18,17,0,0,6.283);g.fill();g.fillStyle='#151820';g.beginPath();g.arc(-6,-7,2.4,0,6.283);g.arc(6,-7,2.4,0,6.283);g.fill();g.fillStyle='#ed8c9a';g.beginPath();g.arc(0,4,3.5,0,6.283);g.fill();g.strokeStyle='#e3e5e9';g.lineWidth=1;for(const side of[-1,1]){g.beginPath();g.moveTo(side*3,4);g.lineTo(side*22,0);g.moveTo(side*3,6);g.lineTo(side*22,8);g.stroke();}g.restore();}
 function drawBasketballCourt(tm){
-// Quadra externa inspirada na fotografia enviada: perspectiva, cores e estruturas principais.
-const sky=g.createLinearGradient(0,0,0,390);sky.addColorStop(0,'#8db4d0');sky.addColorStop(.58,'#d7e1e5');sky.addColorStop(1,'#b8c9c8');g.fillStyle=sky;g.fillRect(0,0,W,390);
-// nuvens
-for(let i=0;i<9;i++){const x=((i*83+tm*3)%(W+100))-50,y=35+(i%4)*34;g.fillStyle='rgba(255,255,255,.48)';g.beginPath();g.ellipse(x,y,42,13,0,0,6.283);g.ellipse(x+22,y-7,30,16,0,0,6.283);g.ellipse(x-22,y-3,26,12,0,0,6.283);g.fill();}
-// prédios e muro ao fundo
- g.fillStyle='#9a9b91';g.fillRect(0,185,360,105);g.fillStyle='#a84e38';g.fillRect(18,156,120,83);g.fillStyle='#77796f';g.fillRect(206,150,72,100);g.fillStyle='#85877f';g.fillRect(280,165,80,83);
-for(let x=25;x<140;x+=28){g.strokeStyle='rgba(60,40,30,.35)';g.lineWidth=2;g.strokeRect(x,170,18,22);}
-// muro baixo e alambrado
- g.fillStyle='#b9b8aa';g.fillRect(0,250,360,118);g.fillStyle='#77766d';g.fillRect(0,247,360,9);g.strokeStyle='#333d3c';g.lineWidth=2;g.beginPath();g.moveTo(0,132);g.lineTo(360,116);g.moveTo(0,255);g.lineTo(360,247);g.stroke();
-for(let x=-8;x<=368;x+=18){g.beginPath();g.moveTo(x,130);g.lineTo(x,255);g.strokeStyle='rgba(35,49,46,.75)';g.lineWidth=1;g.stroke();}
-for(let y=140;y<255;y+=17){g.beginPath();g.moveTo(0,y);g.lineTo(360,y-13);g.strokeStyle='rgba(35,49,46,.55)';g.lineWidth=.8;g.stroke();}
-for(const x of[2,96,205,354]){g.fillStyle='#273b37';g.fillRect(x,125,4,145);}
-// quadra em perspectiva: áreas coloridas
- g.fillStyle='#4c9b9b';g.beginPath();g.moveTo(0,350);g.lineTo(360,340);g.lineTo(360,640);g.lineTo(0,640);g.closePath();g.fill();
- g.fillStyle='#477e9d';g.beginPath();g.moveTo(0,455);g.lineTo(360,445);g.lineTo(360,640);g.lineTo(0,640);g.closePath();g.fill();
- g.fillStyle='#c76f80';g.beginPath();g.moveTo(0,365);g.lineTo(360,355);g.lineTo(360,465);g.lineTo(0,475);g.closePath();g.fill();
- g.fillStyle='#4c936e';g.beginPath();g.moveTo(0,480);g.lineTo(360,470);g.lineTo(360,640);g.lineTo(0,640);g.closePath();g.fill();
- g.fillStyle='#477e9d';g.beginPath();g.moveTo(0,560);g.lineTo(360,550);g.lineTo(360,640);g.lineTo(0,640);g.closePath();g.fill();
-// marcações brancas e amarelas
- g.strokeStyle='rgba(245,245,232,.9)';g.lineWidth=3;g.beginPath();g.moveTo(0,352);g.lineTo(360,342);g.moveTo(0,475);g.lineTo(360,465);g.ellipse(180,438,112,54,0,0,6.283);g.stroke();g.beginPath();g.ellipse(180,578,145,65,0,0,6.283);g.stroke();g.beginPath();g.moveTo(0,540);g.lineTo(360,530);g.stroke();
- g.strokeStyle='#f2d65b';g.lineWidth=3;g.beginPath();g.moveTo(0,604);g.lineTo(360,594);g.stroke();
-// trave de futsal atrás da cesta
- g.strokeStyle='#e6e8e4';g.lineWidth=5;g.strokeRect(116,282,128,86);g.lineWidth=2;g.strokeStyle='rgba(50,60,60,.55)';for(let x=128;x<244;x+=12){g.beginPath();g.moveTo(x,283);g.lineTo(x,367);g.stroke();}for(let y=294;y<368;y+=12){g.beginPath();g.moveTo(117,y);g.lineTo(243,y);g.stroke();}
-// poste e tabela
- g.fillStyle='#aeb5b5';g.fillRect(176,225,9,75);g.fillStyle='#707979';g.fillRect(173,222,15,8);
- g.fillStyle='#f4f4ef';g.strokeStyle='#1d252b';g.lineWidth=4;g.fillRect(124,151,112,77);g.strokeRect(124,151,112,77);
- g.strokeStyle='#242b30';g.lineWidth=3;g.strokeRect(151,177,58,39);g.strokeRect(169,191,23,18);
- // aro e rede
- g.strokeStyle='#d65a32';g.lineWidth=5;g.beginPath();g.ellipse(180,220,22,6,0,0,6.283);g.stroke();g.strokeStyle='rgba(245,245,235,.9)';g.lineWidth=1.3;for(let i=0;i<=6;i++){const x=160+i*6.7;g.beginPath();g.moveTo(x,222);g.lineTo(180+(x-180)*.48,252);g.stroke();}g.beginPath();g.moveTo(165,231);g.lineTo(195,231);g.moveTo(169,241);g.lineTo(191,241);g.stroke();
- // bola de basquete e mira
- if(basketBall){drawBasketBall2D(basketBall.x,basketBall.y,basketBall.r,tm);}
- else if(state==='ready'){drawBasketBall2D(180,548,14,tm);}
+ // Quadra externa em perspectiva 2.5D, inspirada fielmente nas cores e linhas da foto.
+ const sky=g.createLinearGradient(0,0,0,350);sky.addColorStop(0,'#9ab7cf');sky.addColorStop(.55,'#c9d5d9');sky.addColorStop(1,'#e1e1d8');g.fillStyle=sky;g.fillRect(0,0,W,365);
+ for(let i=0;i<12;i++){const x=((i*71+tm*2)%(W+80))-40,y=35+(i%4)*39;g.fillStyle='rgba(255,255,255,.37)';g.beginPath();g.ellipse(x,y,43,15,0,0,6.283);g.ellipse(x+20,y-8,29,16,0,0,6.283);g.ellipse(x-21,y-2,26,12,0,0,6.283);g.fill();}
+ // Construções, muro e alambrado ao fundo.
+ g.fillStyle='#9b9a8e';g.fillRect(0,170,360,115);g.fillStyle='#a44735';g.fillRect(20,155,92,70);g.fillRect(116,162,43,58);g.fillStyle='#77796f';g.fillRect(162,144,97,97);g.fillStyle='#85877f';g.fillRect(259,156,101,91);
+ for(let x=24;x<160;x+=23){g.strokeStyle='rgba(55,40,34,.4)';g.lineWidth=1;g.strokeRect(x,169,15,18);}
+ g.fillStyle='#aeb0a5';g.fillRect(0,258,360,113);g.fillStyle='#746e62';g.fillRect(0,254,360,9);
+ g.strokeStyle='#263a37';g.lineWidth=1.5;g.beginPath();g.moveTo(0,140);g.lineTo(360,126);g.moveTo(0,258);g.lineTo(360,251);g.stroke();
+ for(let x=-10;x<=370;x+=15){g.beginPath();g.moveTo(x,137);g.lineTo(x,259);g.strokeStyle='rgba(36,54,50,.72)';g.lineWidth=.8;g.stroke();}
+ for(let y=145;y<258;y+=14){g.beginPath();g.moveTo(0,y);g.lineTo(360,y-12);g.strokeStyle='rgba(36,54,50,.5)';g.stroke();}
+ for(const x of[4,105,212,354]){g.fillStyle='#293b36';g.fillRect(x,130,3,141);}
+ // Piso da quadra em trapézio: azul em primeiro plano, verde e vermelho na área central.
+ g.fillStyle='#4c8399';g.beginPath();g.moveTo(0,350);g.lineTo(360,341);g.lineTo(360,640);g.lineTo(0,640);g.closePath();g.fill();
+ g.fillStyle='#4d956e';g.beginPath();g.moveTo(0,430);g.lineTo(360,421);g.lineTo(360,588);g.lineTo(0,598);g.closePath();g.fill();
+ g.fillStyle='#b96777';g.beginPath();g.moveTo(0,355);g.lineTo(360,346);g.lineTo(360,449);g.lineTo(0,460);g.closePath();g.fill();
+ g.fillStyle='#4d936e';g.beginPath();g.moveTo(0,461);g.lineTo(360,450);g.lineTo(360,540);g.lineTo(0,552);g.closePath();g.fill();
+ // Mancha azul desgastada e gradação de profundidade.
+ const fade=g.createLinearGradient(0,370,0,640);fade.addColorStop(0,'rgba(38,69,88,.03)');fade.addColorStop(1,'rgba(27,57,76,.34)');g.fillStyle=fade;g.fillRect(0,350,360,290);
+ // Marcações convergentes e círculos elípticos do piso.
+ g.strokeStyle='rgba(245,244,226,.9)';g.lineWidth=3;g.beginPath();g.moveTo(0,351);g.lineTo(360,342);g.moveTo(0,461);g.lineTo(360,450);g.moveTo(0,550);g.lineTo(360,538);g.ellipse(180,446,116,48,0,0,6.283);g.ellipse(180,526,94,44,0,0,6.283);g.stroke();
+ g.strokeStyle='#f1d56a';g.lineWidth=3;g.beginPath();g.moveTo(0,604);g.lineTo(360,593);g.stroke();
+ // Trave de futsal atrás do suporte, como na referência.
+ g.strokeStyle='#e4e6e0';g.lineWidth=5;g.strokeRect(116,286,128,83);g.lineWidth=1;g.strokeStyle='rgba(45,55,53,.5)';for(let x=128;x<244;x+=13){g.beginPath();g.moveTo(x,287);g.lineTo(x,368);g.stroke();}for(let y=300;y<369;y+=13){g.beginPath();g.moveTo(117,y);g.lineTo(243,y);g.stroke();}
+ // Poste e tabela com moldura/sombra.
+ g.fillStyle='rgba(0,0,0,.24)';g.fillRect(121,156,118,78);g.fillStyle='#afb6b5';g.fillRect(174,222,11,78);g.fillStyle='#747d7d';g.fillRect(171,218,17,8);
+ g.fillStyle='#f2f2ed';g.strokeStyle='#20262b';g.lineWidth=4;g.fillRect(126,151,108,75);g.strokeRect(126,151,108,75);
+ g.fillStyle='rgba(70,80,83,.12)';g.fillRect(132,157,96,63);g.strokeStyle='#293036';g.lineWidth=3;g.strokeRect(153,174,55,40);
+ // Aro oval com profundidade e rede que balança por colisão/entrada da bola.
+ const net=basketNet;g.save();g.translate(0,Math.sin(tm*12)*net*3);g.strokeStyle='rgba(220,77,39,.45)';g.lineWidth=8;g.beginPath();g.ellipse(180,222,24,7,0,0,6.283);g.stroke();g.strokeStyle='#d65a32';g.lineWidth=4;g.beginPath();g.ellipse(180,220,23,6,0,0,6.283);g.stroke();g.strokeStyle='rgba(245,245,235,.92)';g.lineWidth=1.2;
+ for(let i=0;i<=6;i++){const x=159+i*7;g.beginPath();g.moveTo(x,222);g.lineTo(180+(x-180)*.48+Math.sin(tm*10+i)*net*3,252+net*4);g.stroke();}
+ for(let y=0;y<2;y++){const yy=231+y*9+net*3;g.beginPath();g.moveTo(166+y*2,yy);g.lineTo(194-y*2,yy);g.stroke();}g.restore();basketNet*=Math.pow(.16,1/60);
+ if(basketBall){g.save();g.translate(basketBall.x,basketBall.y);g.rotate(basketBall.spin);drawBasketBall2D(0,0,basketBall.r,tm);g.restore();}
+ else if(state==='ready')drawBasketBall2D(180,548,14,tm);
  if(state==='drag'&&basketDrag){drawBasketBall2D(basketDrag.sx+basketDrag.dx,basketDrag.sy+basketDrag.dy,14,tm);g.strokeStyle='rgba(255,255,255,.75)';g.setLineDash([5,5]);g.beginPath();g.moveTo(basketDrag.sx,basketDrag.sy);g.lineTo(basketDrag.sx+basketDrag.dx,basketDrag.sy+basketDrag.dy);g.stroke();g.setLineDash([]);}
  if(basketFlash>0){g.globalAlpha=basketFlash*2;g.fillStyle='#ffe066';g.beginPath();g.arc(180,220,34,0,6.283);g.fill();g.globalAlpha=1;}
  txt('ARREMESSO DE BASQUETE',W/2,82,17,'#fff');txt('Arraste a bola para trás e solte',W/2,108,11,'#fff');
  for(const p of popups){g.globalAlpha=Math.max(0,1-p.t/1.2);txt(p.text,p.x,p.y-35*p.t,22,p.col);g.globalAlpha=1;}
 }
 function drawBasketBall2D(x,y,r,t){g.save();g.shadowColor='#0008';g.shadowBlur=5;g.fillStyle='#d87925';g.beginPath();g.arc(x,y,r,0,6.283);g.fill();g.shadowBlur=0;g.strokeStyle='#3b2418';g.lineWidth=1.8;g.beginPath();g.arc(x,y,r*.98,-1.2,1.2);g.stroke();g.beginPath();g.arc(x,y,r*.98,1.95,4.35);g.stroke();g.beginPath();g.moveTo(x-r*.9,y);g.quadraticCurveTo(x,y-r*.35,x+r*.9,y);g.moveTo(x-r*.6,y-r*.75);g.quadraticCurveTo(x-r*.1,y,x-r*.6,y+r*.75);g.moveTo(x+r*.6,y-r*.75);g.quadraticCurveTo(x+r*.1,y,x+r*.6,y+r*.75);g.stroke();g.restore();}
-function drawRatBoard(tm){const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#28364a');bg.addColorStop(1,'#111923');g.fillStyle=bg;g.fillRect(0,0,W,H);txt('ACERTE O RATO',W/2,112,23,'#ffe08a');txt('Toque no rato antes que ele se esconda!',W/2,145,12,'#e8edf6');
-g.save();g.shadowColor='#0009';g.shadowBlur=18;g.fillStyle='#76502f';g.strokeStyle='#d2a36c';g.lineWidth=5;g.beginPath();g.roundRect(17,195,326,220,18);g.fill();g.stroke();g.restore();
-for(let i=0;i<5;i++){const h=ratHoles[i],active=i===ratHole;g.fillStyle='#4a2e1b';g.beginPath();g.ellipse(h.x,303,24,16,0,0,6.283);g.fill();if(active&&state==='rat')drawRat(h.x,279,tm);g.fillStyle='#21170f';g.beginPath();g.ellipse(h.x,310,24,12,0,0,6.283);g.fill();g.fillStyle='#f2dfc4';g.font='bold 11px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(h.points+' pts',h.x,365);g.fillStyle='#d7c3a8';g.font='10px system-ui,sans-serif';g.fillText(h.seconds+'s',h.x,384);}
-if(state==='rat'){const pct=Math.max(0,ratTime/ratDuration);g.fillStyle='#252b37';g.fillRect(75,226,210,9);g.fillStyle=pct>.35?'#6bdc8f':'#ff6b6b';g.fillRect(75,226,210*pct,9);txt('Tempo: '+ratTime.toFixed(1)+'s',W/2,250,14,'#fff');txt('TOQUE NO RATO!',W/2,448,19,'#9fe6b3');txt('Buraco mais rápido = mais pontos',W/2,477,12,'#d8e2f0');}
-else if(state==='over'){txt('Rodada encerrada',W/2,450,18,'#fff');}}
+function drawRatBoard(tm){
+ // Tabuleiro de madeira com profundidade: os buracos ficam desencontrados em vários planos.
+ const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#26364a');bg.addColorStop(1,'#111923');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ txt('ACERTE O RATO',W/2,96,23,'#ffe08a');txt('Toque no rato antes que ele se esconda!',W/2,126,12,'#e8edf6');
+ g.save();g.shadowColor='#0009';g.shadowBlur=20;
+ g.fillStyle='#593c27';g.strokeStyle='#d2a36c';g.lineWidth=4;g.beginPath();g.moveTo(30,204);g.lineTo(330,190);g.lineTo(350,414);g.lineTo(12,432);g.closePath();g.fill();g.stroke();g.restore();
+ // Tábua em perspectiva e ripas laterais
+ g.strokeStyle='rgba(255,220,170,.25)';g.lineWidth=2;for(let y=220;y<420;y+=28){g.beginPath();g.moveTo(25-y*.025,y);g.lineTo(335+y*.025,y-8);g.stroke();}
+ // Desenha o fundo primeiro; escala e posição variam para reforçar profundidade.
+ ratHoles.map((h,i)=>({h,i})).sort((a,b)=>a.h.s-b.h.s).forEach(({h,i})=>{const active=i===ratHole,rx=24*h.s,ry=14*h.s;
+ g.fillStyle='rgba(24,16,11,.45)';g.beginPath();g.ellipse(h.x,h.y+4,rx+4,ry+4,0,0,6.283);g.fill();
+ g.fillStyle='#25170f';g.beginPath();g.ellipse(h.x,h.y,rx,ry,0,0,6.283);g.fill();
+ g.strokeStyle='#9b6a3c';g.lineWidth=Math.max(2,4*h.s);g.beginPath();g.ellipse(h.x,h.y-2,rx,ry,0,Math.PI,Math.PI*2);g.stroke();
+ if(active&&state==='rat'){g.save();g.translate(h.x,h.y-20*h.s);g.scale(h.s,h.s);drawRat(0,0,tm);g.restore();}
+ g.fillStyle='#f2dfc4';g.font='bold '+Math.max(9,Math.round(11*h.s))+'px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(h.points+' pts',h.x,h.y+27*h.s);
+ });
+ if(state==='rat'){const pct=Math.max(0,ratTime/ratDuration);g.fillStyle='#252b37';g.fillRect(75,164,210,9);g.fillStyle=pct>.35?'#6bdc8f':'#ff6b6b';g.fillRect(75,164,210*pct,9);txt('Tempo: '+ratTime.toFixed(1)+'s',W/2,184,14,'#fff');txt('TOQUE NO RATO!',W/2,480,19,'#9fe6b3');txt('Buracos espalhados em diferentes posições',W/2,508,12,'#d8e2f0');}
+ else if(state==='over'){txt('Rodada encerrada',W/2,480,18,'#fff');}}
 function drawOverlay(){
 if(state==='menu'||state==='over'){g.fillStyle='rgba(8,8,14,.72)';g.fillRect(0,0,W,H);}
 if(state==='menu'){txt('Acerta o Copo',W/2,150,32);txt('Arraste a mão para trás e solte',W/2,215,16);
